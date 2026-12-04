@@ -1,0 +1,46 @@
+@use "../abstracts" as *;
+
+$_legend-width: 72px;
+
+.filters {
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+  }
+
+  &__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(2);
+    align-items: center;
+  }
+
+  &__group + &__group {
+    margin-top: calc(-1 * space(2));
+  }
+
+  &__legend {
+    @include text-style("sm");
+
+    float: left;
+    width: rem($_legend-width);
+  }
+
+  &__bar {
+    position: relative;
+  }
+
+  &__reset {
+    @include text-style("sm", "medium");
+
+    position: absolute;
+    top: 0;
+    right: 0;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

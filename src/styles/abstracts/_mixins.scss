@@ -31,13 +31,22 @@
   }
 }
 
-@mixin container($max: v.$container-max) {
+// $bleed: the box spans the full width while its content lines up with the
+// content column (for header, footer and bars with a full-width background).
+@mixin container($max: v.$container-max, $bleed: false) {
   width: 100%;
-  max-width: f.rem($max) + 2 * f.rem(map.get(v.$page-margins, "lg"));
-  margin-inline: auto;
+
+  @if not $bleed {
+    max-width: f.rem($max) + 2 * f.rem(map.get(v.$page-margins, "lg"));
+    margin-inline: auto;
+  }
 
   @include each-breakpoint(v.$page-margins) using ($margin) {
-    padding-inline: f.rem($margin);
+    @if $bleed {
+      padding-inline: max(#{f.rem($margin)}, calc((100% - #{f.rem($max)}) / 2));
+    } @else {
+      padding-inline: f.rem($margin);
+    }
   }
 }
 
