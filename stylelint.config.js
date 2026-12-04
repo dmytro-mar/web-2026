@@ -32,12 +32,18 @@ export default {
       // Components and layout take colours and spacing from abstracts only.
       files: ["src/styles/components/**/*.scss", "src/styles/layout/**/*.scss"],
       rules: {
+        "declaration-no-important": true,
         "color-no-hex": true,
         "color-named": "never",
         "declaration-property-unit-disallowed-list": {
           "/^(margin|padding|gap|row-gap|column-gap|inset|top|right|bottom|left)/": ["px"]
         }
       }
+    },
+    {
+      // !important is reserved for base/ (utilities, [hidden], reduced motion, print).
+      files: ["src/styles/pages/**/*.scss"],
+      rules: { "declaration-no-important": true }
     }
   ]
 };

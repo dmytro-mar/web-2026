@@ -1,0 +1,52 @@
+@use "../abstracts" as *;
+
+$_headings: (
+  "h1": "xl",
+  "h2": "lg",
+  "h3": "md",
+  "h4": "base",
+);
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @include text-style("base", "regular", "base");
+
+  background: color("page");
+  color: color("text");
+  font-family: $font-family;
+  -webkit-font-smoothing: antialiased;
+}
+
+@each $tag, $size in $_headings {
+  #{$tag} {
+    @include text-style($size, "bold");
+
+    text-wrap: balance;
+  }
+}
+
+a {
+  color: color("accent");
+  text-underline-offset: 0.15em;
+
+  &:hover {
+    color: color("accent-hover");
+  }
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]) {
+  @include focus-ring;
+}
+
+::placeholder {
+  color: color("text-placeholder");
+  opacity: 1;
+}
+
+::selection {
+  background: color("surface-soft");
+  color: color("text");
+}
