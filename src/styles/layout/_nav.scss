@@ -1,6 +1,9 @@
 @use "../abstracts" as *;
 
-$_link-min-width: 80px;
+$_link-min-widths: (
+  "base": 64px,
+  "md": 80px,
+);
 
 .nav {
   &__list {
@@ -13,10 +16,13 @@ $_link-min-width: 80px;
     @include button-variant(null, "accent");
 
     display: inline-block;
-    min-width: rem($_link-min-width);
     border: $border-width solid;
     text-align: center;
     text-decoration: none;
+
+    @include each-breakpoint($_link-min-widths) using ($width) {
+      min-width: rem($width);
+    }
 
     &--active {
       @include button-variant("accent", "on-accent", "sm");

@@ -1,6 +1,7 @@
 @use "../abstracts" as *;
 
 $_legend-width: 72px;
+$_chip-column: calc(#{rem($_legend-width)} + #{space(2)});
 
 .filters {
   &__form {
@@ -14,17 +15,28 @@ $_legend-width: 72px;
     flex-wrap: wrap;
     gap: space(2);
     align-items: center;
+
+    @include media-up(md) {
+      padding-left: $_chip-column;
+    }
   }
 
   &__group + &__group {
-    margin-top: calc(-1 * space(2));
+    @include media-up(md) {
+      margin-top: calc(-1 * space(2));
+    }
   }
 
   &__legend {
     @include text-style("sm");
 
     float: left;
-    width: rem($_legend-width);
+    width: 100%;
+
+    @include media-up(md) {
+      width: rem($_legend-width);
+      margin-left: calc(-1 * #{$_chip-column});
+    }
   }
 
   &__bar {

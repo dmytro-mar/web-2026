@@ -13,8 +13,6 @@
   grid-template-columns: 1fr auto;
   column-gap: space(4);
   align-items: center;
-  margin-inline: calc(50% - 50vw);
-  width: 100vw;
   padding-block: space(4);
   border-top: $border-width solid color("border");
   background: color("surface");

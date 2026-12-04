@@ -19,6 +19,7 @@ $_logo-size: 28px;
 
   &__logo {
     display: flex;
+    flex-shrink: 0;
     gap: space(2.5);
     align-items: center;
     color: color("text");

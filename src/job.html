@@ -174,13 +174,13 @@
         <% }); %>
       </ul>
     </section>
-
-    <div class="apply-bar">
-      <p class="apply-bar__salary"><%= salary %></p>
-      <p class="apply-bar__meta"><span data-i18n="details.perMonth">per month</span> · <%= job.workType %></p>
-      <a class="button button--primary apply-bar__button" href="apply.html" data-i18n="details.applyNow">Apply now</a>
-    </div>
   </main>
+
+  <aside class="apply-bar" aria-label="Apply for this job" data-i18n-aria-label="details.applyBar">
+    <p class="apply-bar__salary"><%= salary %></p>
+    <p class="apply-bar__meta"><span data-i18n="details.perMonth">per month</span> · <%= job.workType %></p>
+    <a class="button button--primary apply-bar__button" href="apply.html" data-i18n="details.applyNow">Apply now</a>
+  </aside>
 
   <%- include("partials/footer") %>
 </body>

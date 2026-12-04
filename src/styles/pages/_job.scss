@@ -3,10 +3,6 @@
 $_anchor-column: 200px;
 $_bullet: 6px;
 
-.job-details {
-  padding-bottom: 0;
-}
-
 .job {
   display: flex;
   flex-direction: column;
@@ -128,10 +124,6 @@ $_bullet: 6px;
   @include media-up(lg) {
     margin-left: rem($_anchor-column) + space(10);
   }
-}
-
-.job-details > .apply-bar {
-  margin-top: space(4);
 }
 
 @media print {
