@@ -44,8 +44,7 @@ $_icon-size: 13px;
 
   &__button {
     @include button-size("sm");
-    @include button-variant("accent", "on-accent", "accent-hover", "sm");
-    @include transition(background-color, border-color);
+    @include button-variant("accent", "on-accent", "sm");
 
     flex-shrink: 0;
     border: $border-width solid transparent;

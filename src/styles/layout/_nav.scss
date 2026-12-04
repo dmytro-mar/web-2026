@@ -10,8 +10,7 @@ $_link-min-width: 80px;
 
   &__link {
     @include button-size("sm");
-    @include button-variant(null, "accent", "accent-hover");
-    @include transition(background-color, border-color, color);
+    @include button-variant(null, "accent");
 
     display: inline-block;
     min-width: rem($_link-min-width);
@@ -20,7 +19,7 @@ $_link-min-width: 80px;
     text-decoration: none;
 
     &--active {
-      @include button-variant("accent", "on-accent", "accent-hover", "sm");
+      @include button-variant("accent", "on-accent", "sm");
     }
   }
 }

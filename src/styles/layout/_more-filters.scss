@@ -5,8 +5,7 @@ $_submit-min-width: 180px;
 .more-filters {
   &__toggle {
     @include button-size("sm");
-    @include button-variant(null, "accent", "accent-hover");
-    @include transition(border-color, color);
+    @include button-variant(null, "accent");
 
     display: inline-flex;
     gap: space(1.5);

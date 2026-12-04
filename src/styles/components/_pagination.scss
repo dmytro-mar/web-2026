@@ -12,7 +12,6 @@ $_size: 24px;
 
   &__link {
     @include text-style("sm");
-    @include transition(background-color, color);
 
     display: inline-grid;
     place-items: center;
@@ -24,19 +23,12 @@ $_size: 24px;
     color: color("accent-strong");
     text-decoration: none;
 
-    &:hover {
-      background: color("surface-soft");
-      color: color("accent-strong");
-    }
-
-    &--active,
-    &--active:hover {
+    &--active {
       background: color("accent-strong");
       color: color("on-accent");
     }
 
-    &--disabled,
-    &--disabled:hover {
+    &--disabled {
       border-color: color("disabled");
       background: none;
       color: color("disabled");

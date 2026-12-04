@@ -10,11 +10,5 @@
 
   &__link {
     @include chip-look;
-    @include transition(border-color, color);
-
-    &:hover {
-      border-color: color("accent-decor");
-      color: color("text");
-    }
   }
 }

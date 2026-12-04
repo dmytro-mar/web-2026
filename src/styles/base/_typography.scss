@@ -28,13 +28,13 @@ body {
   }
 }
 
-a {
+:where(a) {
   color: color("accent");
   text-underline-offset: 0.15em;
+}
 
-  &:hover {
-    color: color("accent-hover");
-  }
+:where(a:hover) {
+  color: color("accent-hover");
 }
 
 :where(a, button, input, select, textarea, summary, [tabindex]) {

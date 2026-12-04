@@ -8,10 +8,6 @@
   cursor: pointer;
   user-select: none;
 
-  &:hover {
-    border-color: color("accent-decor");
-  }
-
   &:has(.chip__input:checked) {
     border-color: color("accent-strong");
     background: color("accent-strong");

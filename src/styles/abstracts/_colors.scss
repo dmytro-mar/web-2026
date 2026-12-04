@@ -31,7 +31,6 @@ $colors: (
   "border-input": f.shade(f.palette("border-input"), 10%),
 
   "danger": $_danger,
-  "danger-hover": f.shade($_danger, 15%),
   "disabled": f.palette("disabled"),
   "focus": f.palette("main-dark"),
   "ring-accent": f.alpha($_decor, v.$ring-alpha),

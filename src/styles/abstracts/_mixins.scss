@@ -213,7 +213,7 @@
   line-height: f.line-height("tight");
 }
 
-@mixin button-variant($fill, $text, $hover: null, $shadow: "md") {
+@mixin button-variant($fill, $text, $shadow: "md") {
   @if $fill {
     border-color: c.color($fill);
     background: c.color($fill);
@@ -224,18 +224,6 @@
     background: transparent;
     color: c.color($text);
     box-shadow: none;
-  }
-
-  @if $hover and $fill {
-    &:hover {
-      border-color: c.color($hover);
-      background: c.color($hover);
-    }
-  } @else if $hover {
-    &:hover {
-      border-color: c.color($hover);
-      color: c.color($hover);
-    }
   }
 }
 

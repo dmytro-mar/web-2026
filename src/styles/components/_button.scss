@@ -2,8 +2,8 @@
 
 .button {
   @include button-size("md");
-  @include button-variant("accent", "on-accent", "accent-hover");
-  @include transition(background-color, border-color, color, box-shadow, transform);
+  @include button-variant("accent", "on-accent");
+  @include transition(transform);
 
   display: inline-flex;
   gap: space(2.5);
@@ -28,11 +28,11 @@
   }
 
   &--outline {
-    @include button-variant(null, "accent", "accent-hover");
+    @include button-variant(null, "accent");
   }
 
   &--danger {
-    @include button-variant("danger", "on-accent", "danger-hover");
+    @include button-variant("danger", "on-accent");
   }
 
   &:disabled,
