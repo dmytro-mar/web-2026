@@ -1,5 +1,7 @@
 @use "../abstracts" as *;
 
+$_height: 56px;
+
 $_icon-size: 13px;
 
 .search-bar {
@@ -9,7 +11,7 @@ $_icon-size: 13px;
   display: flex;
   gap: space(3);
   align-items: center;
-  min-height: rem($control-height + 12px);
+  min-height: rem($_height);
   padding: 0 space(3) 0 space(4);
 
   &::before {

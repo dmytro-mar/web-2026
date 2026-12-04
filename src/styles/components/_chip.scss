@@ -16,7 +16,7 @@
 
   &:has(.chip__input:focus-visible) {
     outline: $border-width-strong solid color("focus");
-    outline-offset: 2px;
+    outline-offset: $focus-offset;
   }
 
   &__input {

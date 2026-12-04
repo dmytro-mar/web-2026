@@ -3,6 +3,7 @@
 $_search-max: 640px;
 $_more-min: 200px;
 $_step-badge: 24px;
+$_tile-gutter: 12px;
 
 .intro {
   display: flex;
@@ -80,7 +81,7 @@ $_step-badge: 24px;
 
 .companies {
   &__list {
-    @include row(("base": 12px));
+    @include row(("base": $_tile-gutter));
   }
 
   &__item {

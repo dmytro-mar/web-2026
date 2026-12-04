@@ -2,6 +2,7 @@
 
 $_anchor-column: 200px;
 $_bullet: 6px;
+$_bullet-top: 0.55em;
 
 .job {
   display: flex;
@@ -60,7 +61,7 @@ $_bullet: 6px;
     &::before {
       content: "";
       position: absolute;
-      top: 0.55em;
+      top: $_bullet-top;
       left: space(0.5);
       width: rem($_bullet);
       height: rem($_bullet);

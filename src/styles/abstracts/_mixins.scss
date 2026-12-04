@@ -195,7 +195,7 @@
   --logo-size: #{f.rem(f.token(v.$logo-sizes, $key, "logo size"))};
 }
 
-@mixin focus-ring($offset: 2px) {
+@mixin focus-ring($offset: v.$focus-offset) {
   &:focus-visible {
     outline: v.$border-width-strong solid c.color("focus");
     outline-offset: $offset;

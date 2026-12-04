@@ -68,10 +68,6 @@ $base-font-size: 16px;
   @return token(v.$palette, $key, "palette colour");
 }
 
-@function tint($c, $amount) {
-  @return color.mix(white, $c, $amount);
-}
-
 @function shade($c, $amount) {
   @return color.mix(black, $c, $amount);
 }
