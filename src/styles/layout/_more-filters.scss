@@ -28,7 +28,6 @@ $_submit-min-width: 180px;
 
   &__panel {
     @include surface;
-    @include animate(slide-down);
 
     display: grid;
     gap: space(3);

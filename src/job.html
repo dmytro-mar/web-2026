@@ -168,9 +168,9 @@
 
     <section class="similar-jobs" id="similar" aria-labelledby="similar-title">
       <h2 class="similar-jobs__title" id="similar-title" data-i18n="details.similar">Similar jobs</h2>
-      <ul class="job-list job-list--grid job-list--pair">
+      <ul class="job-list job-list--grid job-list--pair anim-stagger">
         <% similarJobs.forEach((similar) => { %>
-        <li class="job-list__item"><%- include("partials/job-card", { job: similar, company: companyByName[similar.company] }) %></li>
+        <li class="job-list__item anim-slide-up"><%- include("partials/job-card", { job: similar, company: companyByName[similar.company] }) %></li>
         <% }); %>
       </ul>
     </section>

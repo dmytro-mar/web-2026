@@ -43,7 +43,7 @@ $_animations: (
 
 @each $name, $speed in $_animations {
   .anim-#{$name} {
-    @include animate($name, $speed);
+    @include animate($name, $speed, $fill: if(sass($name == "fade-out"): forwards; else: backwards));
   }
 }
 

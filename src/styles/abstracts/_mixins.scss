@@ -240,6 +240,6 @@
   transition-timing-function: v.$easing;
 }
 
-@mixin animate($name, $speed: "slow", $delay: 0ms) {
-  animation: $name f.duration($speed) v.$easing $delay both;
+@mixin animate($name, $speed: "slow", $delay: 0ms, $fill: backwards) {
+  animation: $name f.duration($speed) v.$easing $delay $fill;
 }
