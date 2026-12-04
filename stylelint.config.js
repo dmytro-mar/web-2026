@@ -1,0 +1,38 @@
+/** @type {import("stylelint").Config} */
+export default {
+  extends: ["stylelint-config-standard-scss"],
+  plugins: ["stylelint-order"],
+  rules: {
+    // BEM: block, block__element, block--modifier, block__element--modifier (kebab-case parts).
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      { message: (selector) => `Expected class "${selector}" to follow BEM (block__element--modifier)` }
+    ],
+    // Flat selectors: at most two compound selectors (e.g. `.chip__input:checked + .chip__text`).
+    "selector-max-compound-selectors": 2,
+    "max-nesting-depth": [2, { ignore: ["pseudo-classes"], ignoreAtRules: ["include", "media", "supports", "container"] }],
+    "selector-max-id": 0,
+    "order/order": [
+      "dollar-variables",
+      "custom-properties",
+      { type: "at-rule", name: "include", hasBlock: false },
+      "declarations",
+      { type: "at-rule", name: "include", hasBlock: true },
+      "rules",
+      "at-rules"
+    ]
+  },
+  overrides: [
+    {
+      // Components and layout take colours and spacing from abstracts only.
+      files: ["src/styles/components/**/*.scss", "src/styles/layout/**/*.scss"],
+      rules: {
+        "color-no-hex": true,
+        "color-named": "never",
+        "declaration-property-unit-disallowed-list": {
+          "/^(margin|padding|gap|row-gap|column-gap|inset|top|right|bottom|left)/": ["px"]
+        }
+      }
+    }
+  ]
+};
