@@ -3,8 +3,11 @@
     "skipLink": "Skip to content",
     "brand": "DevJobs",
     "tags": "Tags",
-    "hoursPerWeek": "h/week",
-    "openRoles": "open roles"
+    "hours": "{range} h/week",
+    "openRolesCount": {
+      "one": "{count} open role",
+      "other": "{count} open roles"
+    }
   },
   "nav": {
     "label": "Main",
@@ -34,13 +37,15 @@
       "title": "DevJobs in numbers",
       "openJobs": "open jobs",
       "startups": "startups",
-      "newToday": "new today"
+      "newThisWeek": "new this week"
     },
     "latest": {
       "title": "Latest jobs",
       "viewAll": "View all",
       "viewAllHidden": " jobs",
-      "showMore": "Show more jobs"
+      "showMore": "Show more jobs",
+      "emptyTitle": "No jobs yet",
+      "emptyText": "New jobs will appear here."
     },
     "companies": {
       "title": "Top companies"
@@ -63,7 +68,6 @@
   "jobs": {
     "metaTitle": "Jobs | DevJobs",
     "title": "Jobs",
-    "results": "results",
     "resultsTitle": "Job results",
     "filters": {
       "label": "Filters",
@@ -86,14 +90,27 @@
       "hoursFrom": "Hours/week from",
       "hoursTo": "to",
       "strict": "Strict match",
-      "strictHint": "Whole job range must fit inside the filter",
+      "strictHint": "The job’s whole range of hours must fit between “from” and “to”.",
       "show": "Show jobs",
-      "reset": "Reset"
+      "reset": "Reset",
+      "hoursError": "“From” must not be more than “to”."
     },
     "pagination": {
       "label": "Pagination",
-      "next": "Next page"
-    }
+      "next": "Next page",
+      "prev": "Previous page"
+    },
+    "loading": "Loading jobs…",
+    "empty": {
+      "title": "No jobs match your filters",
+      "text": "Try another level or work type.",
+      "reset": "Reset filters"
+    },
+    "count": {
+      "one": "{count} result",
+      "other": "{count} results"
+    },
+    "showAll": "Show all jobs"
   },
   "details": {
     "breadcrumb": "Breadcrumb",
@@ -113,11 +130,23 @@
     },
     "perMonth": "per month",
     "applyNow": "Apply now",
-    "applyBar": "Apply for this job"
+    "applyBar": "Apply for this job",
+    "metaTitle": "Job details | DevJobs",
+    "pageTitle": "{title} at {company} | DevJobs",
+    "metaDescription": "{title} at {company}: {salary} per month.",
+    "crumb": "Job",
+    "loading": "Loading job…",
+    "like": {
+      "one": "Like this job, {count} like",
+      "other": "Like this job, {count} likes"
+    },
+    "likeError": "Couldn't save your like. Try again.",
+    "notFoundTitle": "Job not found",
+    "notFoundText": "It may have been filled, or the link is wrong.",
+    "browseJobs": "Browse jobs"
   },
   "apply": {
     "breadcrumb": "Apply",
-    "titlePrefix": "Apply for",
     "intro": "Takes about 2 minutes.",
     "summary": "Job summary",
     "requiredNote": "required",
@@ -141,7 +170,14 @@
     "consent": "I agree to the processing of my personal data",
     "consentError": "Please confirm to continue",
     "send": "Send application",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "metaTitle": "Apply | DevJobs",
+    "heading": "Apply for a job",
+    "title": "Apply for {title}",
+    "pageTitle": "Apply for {title} | DevJobs",
+    "metaDescription": "Apply for {title} at {company}. It takes about 2 minutes.",
+    "sending": "Sending…",
+    "sendError": "Couldn't send your application. Check that the API is running and try again."
   },
   "sent": {
     "metaTitle": "Application sent | DevJobs",
@@ -152,6 +188,33 @@
     "name": "Name",
     "email": "Email",
     "date": "Date",
-    "backToJobs": "Back to jobs"
+    "backToJobs": "Back to jobs",
+    "loading": "Loading your application…",
+    "notFoundTitle": "Application not found",
+    "notFoundText": "The link may be wrong, or the application was removed."
+  },
+  "time": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "daysAgo": {
+      "one": "{count} day ago",
+      "other": "{count} days ago"
+    },
+    "weeksAgo": {
+      "one": "{count} week ago",
+      "other": "{count} weeks ago"
+    }
+  },
+  "errors": {
+    "network": "Can't reach the API. Start json-server locally (see the README) and try again.",
+    "timeout": "The API took too long to answer. Try again.",
+    "status": "The API answered with an error ({status}). Try again.",
+    "notFound": "Not found.",
+    "retry": "Try again",
+    "loadJobs": "Couldn't load jobs",
+    "pageNotFound": "Page not found",
+    "pageNotFoundText": "This link doesn't lead to a list of jobs.",
+    "loadJob": "Couldn't load this job",
+    "loadApplication": "Couldn't load your application"
   }
 }
