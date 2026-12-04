@@ -1,9 +1,7 @@
 @use "../abstracts" as *;
 
 .field {
-  display: flex;
-  flex-direction: column;
-  gap: space(1.5);
+  @include stack(1.5);
 
   &__label {
     @include text-style("sm", "medium");

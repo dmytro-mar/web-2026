@@ -57,10 +57,18 @@
   }
 }
 
-@mixin flex($dir: row, $justify: flex-start, $align: stretch, $gap: 0, $wrap: nowrap) {
+@mixin stack($gap: null, $align: null, $justify: null) {
   display: flex;
-  flex-flow: $dir $wrap;
-  gap: $gap;
+  flex-direction: column;
+  gap: if(sass($gap): f.space($gap); else: null);
+  align-items: $align;
+  justify-content: $justify;
+}
+
+@mixin cluster($gap: null, $align: null, $justify: null) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: if(sass($gap): f.space($gap); else: null);
   align-items: $align;
   justify-content: $justify;
 }
@@ -128,12 +136,6 @@
   font-size: f.font-size($size);
   font-weight: f.font-weight($weight);
   line-height: f.line-height($line-height);
-}
-
-@mixin truncate {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 @mixin visually-hidden {

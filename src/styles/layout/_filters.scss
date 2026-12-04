@@ -5,16 +5,11 @@ $_chip-column: calc(#{rem($_legend-width)} + #{space(2)});
 
 .filters {
   &__form {
-    display: flex;
-    flex-direction: column;
-    gap: space(4);
+    @include stack(4);
   }
 
   &__group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: space(2);
-    align-items: center;
+    @include cluster(2, center);
 
     @include media-up(md) {
       padding-left: $_chip-column;

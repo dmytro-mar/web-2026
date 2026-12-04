@@ -4,10 +4,7 @@ $_size: 24px;
 
 .pagination {
   &__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: space(2);
-    justify-content: center;
+    @include cluster(2, $justify: center);
   }
 
   &__link {

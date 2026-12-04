@@ -6,9 +6,7 @@
   }
 
   &__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: space(2);
+    @include cluster(2);
   }
 
   &__link {

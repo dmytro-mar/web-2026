@@ -31,10 +31,9 @@ $_action-min: 200px;
   }
 
   &__actions {
-    display: flex;
-    flex-direction: column;
+    @include stack(3);
+
     grid-column: 1 / -1;
-    gap: space(3);
   }
 
   @include media-up(md) {

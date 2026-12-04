@@ -2,10 +2,7 @@
 
 .job-list {
   @include list-reset;
-
-  display: flex;
-  flex-direction: column;
-  gap: space(3);
+  @include stack(3);
 
   &__item {
     container-type: inline-size;

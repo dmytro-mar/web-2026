@@ -2,10 +2,8 @@
 
 .footer {
   @include container($bleed: true);
+  @include stack(1.5);
 
-  display: flex;
-  flex-direction: column;
-  gap: space(1.5);
   padding-block: space(7);
   background: color("surface-dark");
   color: color("text-on-dark");

@@ -71,10 +71,9 @@
   }
 
   &__tags {
-    display: flex;
-    flex-wrap: wrap;
+    @include cluster(2);
+
     grid-area: tags;
-    gap: space(2);
     margin-top: space(3);
   }
 

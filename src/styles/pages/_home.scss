@@ -6,10 +6,8 @@ $_step-badge: 24px;
 $_tile-gutter: 12px;
 
 .intro {
-  display: flex;
-  flex-direction: column;
-  gap: space(5);
-  align-items: center;
+  @include stack(5, center);
+
   text-align: center;
 
   &__search {
@@ -31,9 +29,7 @@ $_tile-gutter: 12px;
   }
 
   &__item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    @include stack($align: center);
   }
 
   &__value {
@@ -49,9 +45,7 @@ $_tile-gutter: 12px;
 
 .latest-jobs,
 .companies {
-  display: flex;
-  flex-direction: column;
-  gap: space(3);
+  @include stack(3);
 }
 
 .latest-jobs {
@@ -91,10 +85,8 @@ $_tile-gutter: 12px;
 
 .how-it-works {
   @include surface;
+  @include stack(4);
 
-  display: flex;
-  flex-direction: column;
-  gap: space(4);
   padding: space(5);
 
   &__title {

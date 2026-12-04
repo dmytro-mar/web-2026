@@ -3,10 +3,8 @@
 .breadcrumbs {
   &__list {
     @include text-style("sm");
+    @include cluster(2);
 
-    display: flex;
-    flex-wrap: wrap;
-    gap: space(2);
     color: color("text-muted");
   }
 
