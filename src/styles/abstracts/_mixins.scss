@@ -6,9 +6,16 @@
 @use "functions" as f;
 @use "colors" as c;
 
-@mixin media-up($bp) {
-  @media (min-width: f.breakpoint($bp)) {
-    @content;
+// $print: also apply on paper, where A4 is narrower than the md breakpoint.
+@mixin media-up($bp, $print: false) {
+  @if $print {
+    @media (min-width: f.breakpoint($bp)), print {
+      @content;
+    }
+  } @else {
+    @media (min-width: f.breakpoint($bp)) {
+      @content;
+    }
   }
 }
 

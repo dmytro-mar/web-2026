@@ -1,3 +1,4 @@
+@use "sass:map";
 @use "../abstracts" as *;
 
 $_tones: (
@@ -6,18 +7,18 @@ $_tones: (
   "gray": "text-muted",
 );
 
-.company-logo {
-  @include logo-size("sm");
+$_size: var(--logo-size, #{rem(map.get($logo-sizes, "sm"))});
 
+.company-logo {
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: var(--logo-size);
-  height: var(--logo-size);
+  width: $_size;
+  height: $_size;
   overflow: hidden;
   border-radius: radius("lg");
   color: color("on-accent-strong");
-  font-size: calc(var(--logo-size) / 2);
+  font-size: calc(#{$_size} / 2);
   font-weight: font-weight("bold");
   line-height: 1;
 
