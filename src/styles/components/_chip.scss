@@ -1,0 +1,29 @@
+@use "../abstracts" as *;
+
+.chip {
+  @include chip-look;
+  @include transition(background-color, border-color, color);
+
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    border-color: color("accent-decor");
+  }
+
+  &:has(.chip__input:checked) {
+    border-color: color("accent-strong");
+    background: color("accent-strong");
+    color: color("on-accent-strong");
+  }
+
+  &:has(.chip__input:focus-visible) {
+    outline: $border-width-strong solid color("focus");
+    outline-offset: 2px;
+  }
+
+  &__input {
+    @include visually-hidden;
+  }
+}

@@ -21,10 +21,7 @@ export default {
       "dollar-variables",
       "custom-properties",
       { type: "at-rule", name: "include", hasBlock: false },
-      "declarations",
-      { type: "at-rule", name: "include", hasBlock: true },
-      "rules",
-      "at-rules"
+      "declarations"
     ]
   },
   overrides: [

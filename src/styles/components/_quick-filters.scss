@@ -1,0 +1,20 @@
+@use "../abstracts" as *;
+
+.quick-filters {
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(2);
+    justify-content: center;
+  }
+
+  &__link {
+    @include chip-look;
+    @include transition(border-color, color);
+
+    &:hover {
+      border-color: color("accent-decor");
+      color: color("text");
+    }
+  }
+}

@@ -1,0 +1,24 @@
+@use "../abstracts" as *;
+
+.job-list {
+  @include list-reset;
+
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+
+  &__item {
+    container-type: inline-size;
+  }
+
+  &--grid {
+    @include row;
+
+    flex-direction: row;
+    column-gap: 0;
+  }
+
+  &--grid &__item {
+    @include col(("base": 12, "md": 6, "lg": 4));
+  }
+}

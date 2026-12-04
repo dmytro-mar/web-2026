@@ -92,6 +92,21 @@ $border-width: 1px;
 
 $border-width-strong: 2px;
 
+$border-width-control: 1.5px;
+
+$control-height: 44px;
+
+$checkbox-size: 18px;
+
+$logo-sizes: (
+  "sm": 40px,
+  "md": 48px,
+  "lg": 56px,
+  "xl": 64px,
+);
+
+$card-wide-min: 560px;
+
 $durations: (
   "fast": 120ms,
   "base": 200ms,

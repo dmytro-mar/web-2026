@@ -102,6 +102,12 @@
   }
 }
 
+@mixin query-up($min) {
+  @container (min-width: #{f.rem($min)}) {
+    @content;
+  }
+}
+
 @mixin text-style($size, $weight: "regular", $line-height: "tight") {
   font-size: f.font-size($size);
   font-weight: f.font-weight($weight);
@@ -126,6 +132,16 @@
   border: 0;
 }
 
+@mixin visually-shown {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}
+
 @mixin surface($radius: "lg") {
   border: v.$border-width solid c.color("border");
   border-radius: f.radius($radius);
@@ -141,6 +157,28 @@
   border-radius: f.radius("full");
 }
 
+@mixin chip-look {
+  @include pill(f.space(1.75), f.space(3.5));
+  @include text-style("sm", "medium");
+
+  border-color: c.color("border");
+  background: c.color("surface");
+  color: c.color("text");
+  text-decoration: none;
+}
+
+@mixin key-value-row {
+  display: flex;
+  gap: f.space(4);
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: f.space(2);
+}
+
+@mixin logo-size($key) {
+  --logo-size: #{f.rem(f.token(v.$logo-sizes, $key, "logo size"))};
+}
+
 @mixin focus-ring($offset: 2px) {
   &:focus-visible {
     outline: v.$border-width-strong solid c.color("focus");
@@ -148,9 +186,13 @@
   }
 }
 
+// A 1px inner shadow thickens the border to 2px without shifting the layout.
 @mixin field-ring($tone: "accent") {
   border-color: c.color($tone);
-  box-shadow: 0 0 0 v.$ring-width c.color("ring-#{$tone}");
+  outline: none;
+  box-shadow:
+    inset 0 0 0 v.$border-width c.color($tone),
+    0 0 0 v.$ring-width c.color("ring-#{$tone}");
 }
 
 @mixin button-size($size) {
