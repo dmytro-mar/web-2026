@@ -12,6 +12,11 @@ export default {
     "selector-max-compound-selectors": 2,
     "max-nesting-depth": [2, { ignore: ["pseudo-classes"], ignoreAtRules: ["include", "media", "supports", "container"] }],
     "selector-max-id": 0,
+    // Allow `$_private` module variables and an empty line between variables.
+    "scss/dollar-variable-pattern": ["^_?[a-z][a-z0-9]*(-[a-z0-9]+)*$"],
+    "scss/dollar-variable-empty-line-before": null,
+    // Font family names keep their real case inside Sass variables.
+    "value-keyword-case": ["lower", { ignoreKeywords: ["Roboto", "Arial"] }],
     "order/order": [
       "dollar-variables",
       "custom-properties",
