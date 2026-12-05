@@ -12,7 +12,8 @@
     "lint:styles": "stylelint \"src/**/*.scss\"",
     "seed": "node api/seed.js && node api/runtime.js --reset",
     "api": "node api/runtime.js && json-server --watch api/db.runtime.json --port 5174 --delay 300",
-    "api:reset": "node api/runtime.js --reset"
+    "api:reset": "node api/runtime.js --reset",
+    "start": "node api/runtime.js --reset && json-server api/db.runtime.json --host 0.0.0.0 --port ${PORT:-5174} --delay 300"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

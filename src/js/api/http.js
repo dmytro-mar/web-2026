@@ -12,7 +12,7 @@ export class ApiError extends Error {
 }
 
 export class HttpClient {
-  constructor(baseURL, { timeout = 8000 } = {}) {
+  constructor(baseURL, { timeout = 90_000 } = {}) {
     this.instance = axios.create({
       baseURL,
       timeout,
